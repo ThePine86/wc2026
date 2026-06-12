@@ -6,57 +6,29 @@
 <meta name="theme-color" content="#0f1923">
 <title>WC 2026 — Advancement Tracker</title>
 <style>
-:root{
-  --bg:#0f1923;--bg2:#162032;--bg3:#1e2d42;
-  --border:rgba(100,180,255,0.12);--border2:rgba(100,180,255,0.22);
-  --text:#e8f4ff;--text2:#7eaacc;--text3:#4a7299;
-  --accent:#ff4757;--gold:#ffd700;--blue:#00b4ff;
-  --green:#00e676;--orange:#ff9100;--purple:#b388ff;--r:12px;--r2:8px
-}
+:root{--bg:#0f1923;--bg2:#162032;--bg3:#1e2d42;--border:rgba(100,180,255,0.12);--border2:rgba(100,180,255,0.22);--text:#e8f4ff;--text2:#7eaacc;--text3:#4a7299;--accent:#ff4757;--gold:#ffd700;--blue:#00b4ff;--green:#00e676;--orange:#ff9100;--r:12px;--r2:8px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-.header{background:linear-gradient(135deg,#0a1628 0%,#0f2040 100%) !important;border-bottom:1px solid rgba(0,180,255,0.2) !important}
-.nav{background:rgba(15,25,35,0.95);border-bottom:1px solid rgba(0,180,255,0.15) !important}
-.ntab.active{color:var(--gold) !important;border-bottom-color:var(--gold) !important}
-.odds-card{background:linear-gradient(145deg,#162032,#1a2a40) !important;border:1px solid rgba(0,180,255,0.18) !important}
-.standings-card{background:linear-gradient(145deg,#162032,#1a2a40) !important;border:1px solid rgba(0,180,255,0.18) !important}
-.st-table th{background:rgba(0,180,255,0.08) !important;color:#7eaacc !important}
-.match-item{background:linear-gradient(145deg,#162032,#192a3e) !important;border:1px solid rgba(0,180,255,0.15) !important}
-.match-item.live{border-color:rgba(255,71,87,0.55) !important;background:linear-gradient(145deg,#2a1020,#1a1535) !important}
-.status-pill{background:rgba(0,180,255,0.08) !important;border:1px solid rgba(0,180,255,0.2) !important}
-.refresh-btn{background:rgba(0,180,255,0.1) !important;border:1px solid rgba(0,180,255,0.25) !important;color:var(--blue) !important}
-.refresh-btn:hover{background:rgba(0,180,255,0.18) !important}
-.g-btn{background:rgba(0,180,255,0.06) !important;border:1px solid rgba(0,180,255,0.18) !important;color:var(--text2) !important}
-.g-btn.active{background:rgba(0,230,118,0.12) !important;border-color:rgba(0,230,118,0.35) !important;color:var(--green) !important}
-.pts-b{background:rgba(0,230,118,0.15) !important;color:var(--green) !important}
-.oc-title{color:var(--text3) !important}
-.h-brand h1{background:linear-gradient(90deg,#00b4ff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
-.header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.h-brand h1{font-size:16px;font-weight:600;letter-spacing:-.3px}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:100vh;font-size:15px}
+.header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#0a1628,#0f2040);border-bottom:1px solid rgba(0,180,255,0.2);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.h-brand h1{font-size:16px;font-weight:600;background:linear-gradient(90deg,#00b4ff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .h-brand p{font-size:11px;color:var(--text2)}
-.status-pill{background:var(--bg3);border:1px solid var(--border2);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.h-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status-pill{background:rgba(0,180,255,0.08);border:1px solid rgba(0,180,255,0.2);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.2s infinite;flex-shrink:0}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-.refresh-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer;transition:all .15s}
-.refresh-btn:active{transform:scale(.97)}
-
-.nav{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 16px}
+.refresh-btn{background:rgba(0,180,255,0.1);border:1px solid rgba(0,180,255,0.25);color:var(--blue);border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer}
+.nav{display:flex;border-bottom:1px solid rgba(0,180,255,0.15);padding:0 16px;background:rgba(15,25,35,0.95)}
 .ntab{flex:1;padding:10px 4px;font-size:13px;font-weight:500;border:none;background:none;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;text-align:center}
 .ntab.active{color:var(--gold);border-bottom-color:var(--gold)}
-
-.view{display:none;padding:14px 16px}
-.view.show{display:block}
-
+.view{display:none;padding:14px 16px}.view.show{display:block}
 .sec-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
 .sec-label:first-child{margin-top:0}
 
 /* ODDS */
 .odds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
-.odds-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px}
+.odds-card{background:linear-gradient(145deg,#162032,#1a2a40);border:1px solid rgba(0,180,255,0.18);border-radius:var(--r);padding:12px 14px}
 .oc-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.odds-row{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid var(--border)}
+.odds-row{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
 .odds-row:last-child{border-bottom:none}
 .o-rank{font-size:11px;color:var(--text3);min-width:14px;text-align:center}
 .o-flag{font-size:17px;flex-shrink:0}
@@ -68,13 +40,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 
 /* GROUPS */
 .grp-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.g-btn{padding:5px 12px;font-size:12px;font-weight:600;border:1px solid var(--border2);border-radius:var(--r2);background:var(--bg3);color:var(--text2);cursor:pointer;transition:all .15s}
-.g-btn.active{background:rgba(46,204,113,.15);border-color:rgba(46,204,113,.4);color:var(--green)}
-.standings-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.g-btn{padding:5px 12px;font-size:12px;font-weight:600;border:1px solid rgba(0,180,255,0.18);border-radius:var(--r2);background:rgba(0,180,255,0.06);color:var(--text2);cursor:pointer;transition:all .15s}
+.g-btn.active{background:rgba(0,230,118,.12);border-color:rgba(0,230,118,.35);color:var(--green)}
+.standings-card{background:linear-gradient(145deg,#162032,#1a2a40);border:1px solid rgba(0,180,255,0.18);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
 .st-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
-.st-table th{font-size:10px;font-weight:600;color:var(--text3);background:rgba(255,255,255,.03);padding:8px 8px;text-align:center;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.04em}
+.st-table th{font-size:10px;font-weight:600;color:var(--text3);background:rgba(0,180,255,.06);padding:8px;text-align:center;border-bottom:1px solid rgba(0,180,255,.12);text-transform:uppercase;letter-spacing:.04em}
 .st-table th.tl{text-align:left}
-.st-table td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--border);color:var(--text)}
+.st-table td{padding:9px 8px;text-align:center;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text)}
 .st-table td.tl{text-align:left}
 .st-table tr:last-child td{border-bottom:none}
 .st-table tr.q1 td:first-child{border-left:3px solid var(--green)}
@@ -84,15 +56,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .t-cell{display:flex;align-items:center;gap:6px}
 .t-flag{font-size:18px}
 .t-name{font-size:12px;color:var(--text)}
-.pts-b{font-size:11px;font-weight:700;padding:2px 6px;border-radius:99px;background:rgba(46,204,113,.15);color:var(--green)}
+.pts-b{font-size:11px;font-weight:700;padding:2px 6px;border-radius:99px;background:rgba(0,230,118,.15);color:var(--green)}
 .form-row{display:flex;gap:2px}
 .fd{width:7px;height:7px;border-radius:50%}
 .fw{background:var(--green)}.fdd{background:var(--orange)}.fl{background:var(--accent)}
 
 /* MATCHES */
-.match-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.match-item.live{border-color:rgba(230,57,70,.4)}
-.m-grp{font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px;background:rgba(245,197,24,.1);color:var(--gold);border:1px solid rgba(245,197,24,.25);white-space:nowrap;flex-shrink:0}
+.match-item{background:linear-gradient(145deg,#162032,#192a3e);border:1px solid rgba(0,180,255,0.15);border-radius:var(--r2);padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:8px;transition:border-color .15s}
+.match-item.live{border-color:rgba(255,71,87,.4);background:linear-gradient(145deg,#2a1020,#1a1535)}
+.match-item.clickable{cursor:pointer}
+.match-item.clickable:hover{border-color:rgba(0,180,255,.4)}
+.match-item.live.clickable:hover{border-color:rgba(255,71,87,.7)}
+.m-grp{font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px;background:rgba(255,215,0,.1);color:var(--gold);border:1px solid rgba(255,215,0,.25);white-space:nowrap;flex-shrink:0}
 .m-teams{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px}
 .m-team{font-size:12px;color:var(--text);display:flex;align-items:center;gap:4px}
 .m-score{font-size:15px;font-weight:700;min-width:44px;text-align:center;color:var(--text)}
@@ -100,122 +75,103 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .m-st.live{color:var(--accent);font-weight:700}
 .m-st.ft{color:var(--text3)}
 .m-time{font-size:10px;color:var(--text3);text-align:right;white-space:nowrap;flex-shrink:0;line-height:1.4}
+.tap-hint{font-size:10px;color:var(--text3);text-align:center;padding:4px 0 8px;opacity:.6}
+
+/* MODAL */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.78);z-index:999;display:flex;align-items:flex-end;justify-content:center}
+.modal-box{background:#162032;border:1px solid rgba(0,180,255,.25);border-radius:16px 16px 0 0;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding-bottom:24px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;background:#162032;z-index:1}
+.modal-title{font-size:14px;font-weight:600;color:var(--text)}
+.modal-close{width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:var(--text);font-size:20px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center}
+.modal-score-row{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;gap:8px}
+.modal-team{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.modal-flag{font-size:38px}
+.modal-team-name{font-size:13px;font-weight:600;color:var(--text);text-align:center}
+.modal-center{display:flex;flex-direction:column;align-items:center;gap:6px}
+.modal-nums{display:flex;align-items:center}
+.modal-num{font-size:42px;font-weight:700;color:var(--text);min-width:28px;text-align:center;letter-spacing:-2px}
+.modal-sep{font-size:30px;color:var(--text3);margin:0 6px}
+.modal-badge-live{font-size:11px;font-weight:700;color:var(--accent);background:rgba(255,71,87,.15);border:1px solid rgba(255,71,87,.35);border-radius:99px;padding:3px 10px}
+.modal-badge-ft{font-size:11px;color:var(--text3);background:rgba(255,255,255,.06);border-radius:99px;padding:3px 10px}
+.events-wrap{padding:0 18px}
+.evt-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin:12px 0 8px;display:flex;align-items:center;gap:5px}
+.evt-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.evt-row:last-child{border-bottom:none}
+.evt-min{font-size:12px;font-weight:600;color:var(--blue);min-width:34px;flex-shrink:0}
+.evt-icon{font-size:17px;flex-shrink:0;margin-top:1px}
+.evt-detail{flex:1}
+.evt-player{font-size:13px;color:var(--text);font-weight:500}
+.evt-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.evt-side{font-size:10px;color:var(--text3);white-space:nowrap;flex-shrink:0;margin-top:2px}
+.no-events{text-align:center;padding:24px;font-size:13px;color:var(--text3)}
 
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)}
 .leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
 .empty{text-align:center;padding:32px;color:var(--text3);font-size:13px}
-.loading{text-align:center;padding:32px;color:var(--text3);font-size:13px}
 
 @media(max-width:480px){
-  .m-team{font-size:11px}
-  .m-score{font-size:13px;min-width:38px}
-  .t-name{font-size:11px}
-  .odds-grid{grid-template-columns:1fr}
+  .m-team{font-size:11px}.m-score{font-size:13px;min-width:38px}
+  .t-name{font-size:11px}.odds-grid{grid-template-columns:1fr}
+  .header{padding:10px 12px}.h-brand h1{font-size:14px}
 }
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="h-brand">
     <h1>⚽ WC 2026 — Tiến trình</h1>
     <p>Xác suất tứ kết · bán kết · chung kết</p>
   </div>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+  <div class="h-right">
     <div class="status-pill"><span class="live-dot"></span><span id="st-txt">Đang tải...</span></div>
     <button class="refresh-btn" onclick="fetchData()">↻ Làm mới</button>
   </div>
 </div>
-
 <div class="nav">
   <button class="ntab active" onclick="switchTab('odds',this)">Xác suất</button>
   <button class="ntab" onclick="switchTab('groups',this)">Bảng XH</button>
   <button class="ntab" onclick="switchTab('matches',this)">Trận đấu</button>
 </div>
-
 <div id="tab-odds" class="view show">
-  <div class="sec-label">🏅 Tứ kết (top 8 mỗi nhóm)</div>
+  <div class="sec-label">🏅 Tứ kết — xác suất theo nhóm bảng</div>
   <div class="odds-grid" id="qf-grid"></div>
   <div class="sec-label">⭐ Bán kết — top 6</div>
   <div class="odds-grid" id="sf-grid"></div>
   <div class="sec-label">🏆 Chung kết — top 5</div>
   <div class="odds-grid" id="f-grid"></div>
 </div>
-
 <div id="tab-groups" class="view">
   <div class="grp-btns" id="grp-btns"></div>
   <div id="standings-area"></div>
   <div class="legend">
-    <div class="leg"><div class="leg-dot" style="background:rgba(46,204,113,.6)"></div>Vào vòng 32</div>
-    <div class="leg"><div class="leg-dot" style="background:rgba(230,126,34,.6)"></div>Hạng 3 tốt nhất</div>
-    <div class="leg"><div class="leg-dot" style="background:rgba(230,57,70,.6)"></div>Bị loại</div>
+    <div class="leg"><div class="leg-dot" style="background:rgba(0,230,118,.6)"></div>Vào vòng 32</div>
+    <div class="leg"><div class="leg-dot" style="background:rgba(255,145,0,.6)"></div>Hạng 3 tốt nhất</div>
+    <div class="leg"><div class="leg-dot" style="background:rgba(255,71,87,.6)"></div>Bị loại</div>
+  </div>
+</div>
+<div id="tab-matches" class="view">
+  <div class="tap-hint">Bấm vào trận đã kết thúc hoặc đang live để xem chi tiết</div>
+  <div id="matches-area"></div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title"></span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-score-row" id="modal-score"></div>
+    <div class="events-wrap" id="modal-events"></div>
   </div>
 </div>
 
-<div id="tab-matches" class="view">
-  <div id="matches-area"><div class="loading">Đang tải...</div></div>
-</div>
-
 <script>
-const FLAGS={
-  'Mexico':'🇲🇽','South Africa':'🇿🇦','South Korea':'🇰🇷','Czechia':'🇨🇿',
-  'Canada':'🇨🇦','Bosnia and Herzegovina':'🇧🇦','Qatar':'🇶🇦','Switzerland':'🇨🇭',
-  'Brazil':'🇧🇷','Morocco':'🇲🇦','Haiti':'🇭🇹','Scotland':'🏴',
-  'United States':'🇺🇸','Paraguay':'🇵🇾','Australia':'🇦🇺','Türkiye':'🇹🇷','Turkey':'🇹🇷','Turkiye':'🇹🇷',
-  'Germany':'🇩🇪','Ecuador':'🇪🇨',"Côte d'Ivoire":'🇨🇮',"Cote d'Ivoire":'🇨🇮','Curaçao':'🇨🇼','Curacao':'🇨🇼',
-  'Netherlands':'🇳🇱','Japan':'🇯🇵','Sweden':'🇸🇪','Tunisia':'🇹🇳',
-  'Belgium':'🇧🇪','Iran':'🇮🇷','Egypt':'🇪🇬','New Zealand':'🇳🇿',
-  'Spain':'🇪🇸','Uruguay':'🇺🇾','Saudi Arabia':'🇸🇦','Cape Verde':'🇨🇻',
-  'France':'🇫🇷','Senegal':'🇸🇳','Norway':'🇳🇴','Iraq':'🇮🇶',
-  'Argentina':'🇦🇷','Algeria':'🇩🇿','Austria':'🇦🇹','Jordan':'🇯🇴',
-  'Portugal':'🇵🇹','Colombia':'🇨🇴','Uzbekistan':'🇺🇿','DR Congo':'🇨🇩',
-  'England':'🏴','Croatia':'🇭🇷','Ghana':'🇬🇭','Panama':'🇵🇦'
-};
-const VN={
-  'Mexico':'Mexico','South Africa':'Nam Phi','South Korea':'Hàn Quốc','Czechia':'Séc',
-  'Canada':'Canada','Bosnia and Herzegovina':'Bosnia','Qatar':'Qatar','Switzerland':'Thụy Sĩ',
-  'Brazil':'Brazil','Morocco':'Morocco','Haiti':'Haiti','Scotland':'Scotland',
-  'United States':'Mỹ','Paraguay':'Paraguay','Australia':'Úc',
-  'Türkiye':'Thổ Nhĩ Kỳ','Turkey':'Thổ Nhĩ Kỳ','Turkiye':'Thổ Nhĩ Kỳ',
-  'Germany':'Đức','Ecuador':'Ecuador',"Côte d'Ivoire":'Bờ Biển Ngà',"Cote d'Ivoire":'Bờ Biển Ngà',
-  'Curaçao':'Curaçao','Curacao':'Curaçao',
-  'Netherlands':'Hà Lan','Japan':'Nhật Bản','Sweden':'Thụy Điển','Tunisia':'Tunisia',
-  'Belgium':'Bỉ','Iran':'Iran','Egypt':'Ai Cập','New Zealand':'New Zealand',
-  'Spain':'Tây Ban Nha','Uruguay':'Uruguay','Saudi Arabia':'Ả Rập Saudi','Cape Verde':'Cape Verde',
-  'France':'Pháp','Senegal':'Senegal','Norway':'Na Uy','Iraq':'Iraq',
-  'Argentina':'Argentina','Algeria':'Algeria','Austria':'Áo','Jordan':'Jordan',
-  'Portugal':'Bồ Đào Nha','Colombia':'Colombia','Uzbekistan':'Uzbekistan','DR Congo':'DR Congo',
-  'England':'Anh','Croatia':'Croatia','Ghana':'Ghana','Panama':'Panama'
-};
-const ELO={
-  'Spain':2082,'France':2043,'England':1993,'Argentina':1979,'Brazil':1957,
-  'Portugal':1951,'Netherlands':1884,'Belgium':1850,'Germany':1837,
-  'Uruguay':1788,'Colombia':1769,'Mexico':1748,'United States':1746,
-  'Croatia':1740,'Morocco':1738,'Japan':1735,'Switzerland':1729,
-  'Ecuador':1718,'Senegal':1706,'South Korea':1695,'Türkiye':1694,'Turkey':1694,'Turkiye':1694,
-  'Austria':1686,'Norway':1680,'Algeria':1668,'Sweden':1665,'Scotland':1654,
-  'Australia':1640,'Egypt':1628,'Iran':1620,'Qatar':1612,'Saudi Arabia':1596,
-  "Côte d'Ivoire":1568,"Cote d'Ivoire":1568,'Ghana':1582,'Cape Verde':1570,
-  'Tunisia':1540,'Iraq':1524,'Canada':1515,'Bosnia and Herzegovina':1505,
-  'Panama':1495,'Uzbekistan':1470,'Paraguay':1466,'New Zealand':1420,
-  'Jordan':1398,'DR Congo':1380,'Haiti':1350,'South Africa':1325,
-  'Curaçao':1290,'Curacao':1290,'Czechia':1650
-};
-const GROUPS={
-  A:['Mexico','South Korea','South Africa','Czechia'],
-  B:['Canada','Bosnia and Herzegovina','Qatar','Switzerland'],
-  C:['Brazil','Morocco','Haiti','Scotland'],
-  D:['United States','Paraguay','Australia','Turkiye'],
-  E:['Germany','Ecuador',"Cote d'Ivoire",'Curacao'],
-  F:['Netherlands','Japan','Sweden','Tunisia'],
-  G:['Belgium','Iran','Egypt','New Zealand'],
-  H:['Spain','Uruguay','Saudi Arabia','Cape Verde'],
-  I:['France','Senegal','Norway','Iraq'],
-  J:['Argentina','Algeria','Austria','Jordan'],
-  K:['Portugal','Colombia','Uzbekistan','DR Congo'],
-  L:['England','Croatia','Ghana','Panama']
-};
+const FLAGS={'Mexico':'🇲🇽','South Africa':'🇿🇦','South Korea':'🇰🇷','Korea Republic':'🇰🇷','Czechia':'🇨🇿','Canada':'🇨🇦','Bosnia and Herzegovina':'🇧🇦','Bosnia':'🇧🇦','Qatar':'🇶🇦','Switzerland':'🇨🇭','Brazil':'🇧🇷','Morocco':'🇲🇦','Haiti':'🇭🇹','Scotland':'🏴','United States':'🇺🇸','USA':'🇺🇸','Paraguay':'🇵🇾','Australia':'🇦🇺','Türkiye':'🇹🇷','Turkey':'🇹🇷','Turkiye':'🇹🇷','Germany':'🇩🇪','Ecuador':'🇪🇨',"Côte d'Ivoire":'🇨🇮',"Cote d'Ivoire":'🇨🇮','Ivory Coast':'🇨🇮','Curaçao':'🇨🇼','Curacao':'🇨🇼','Netherlands':'🇳🇱','Japan':'🇯🇵','Sweden':'🇸🇪','Tunisia':'🇹🇳','Belgium':'🇧🇪','Iran':'🇮🇷','Egypt':'🇪🇬','New Zealand':'🇳🇿','Spain':'🇪🇸','Uruguay':'🇺🇾','Saudi Arabia':'🇸🇦','Cape Verde':'🇨🇻','France':'🇫🇷','Senegal':'🇸🇳','Norway':'🇳🇴','Iraq':'🇮🇶','Argentina':'🇦🇷','Algeria':'🇩🇿','Austria':'🇦🇹','Jordan':'🇯🇴','Portugal':'🇵🇹','Colombia':'🇨🇴','Uzbekistan':'🇺🇿','DR Congo':'🇨🇩','Congo DR':'🇨🇩','England':'🏴','Croatia':'🇭🇷','Ghana':'🇬🇭','Panama':'🇵🇦'};
+const VN={'Mexico':'Mexico','South Africa':'Nam Phi','South Korea':'Hàn Quốc','Korea Republic':'Hàn Quốc','Czechia':'Séc','Canada':'Canada','Bosnia and Herzegovina':'Bosnia','Bosnia':'Bosnia','Qatar':'Qatar','Switzerland':'Thụy Sĩ','Brazil':'Brazil','Morocco':'Morocco','Haiti':'Haiti','Scotland':'Scotland','United States':'Mỹ','USA':'Mỹ','Paraguay':'Paraguay','Australia':'Úc','Türkiye':'Thổ Nhĩ Kỳ','Turkey':'Thổ Nhĩ Kỳ','Turkiye':'Thổ Nhĩ Kỳ','Germany':'Đức','Ecuador':'Ecuador',"Côte d'Ivoire":'Bờ Biển Ngà',"Cote d'Ivoire":'Bờ Biển Ngà','Ivory Coast':'Bờ Biển Ngà','Curaçao':'Curaçao','Curacao':'Curaçao','Netherlands':'Hà Lan','Japan':'Nhật Bản','Sweden':'Thụy Điển','Tunisia':'Tunisia','Belgium':'Bỉ','Iran':'Iran','Egypt':'Ai Cập','New Zealand':'New Zealand','Spain':'Tây Ban Nha','Uruguay':'Uruguay','Saudi Arabia':'Ả Rập Saudi','Cape Verde':'Cape Verde','France':'Pháp','Senegal':'Senegal','Norway':'Na Uy','Iraq':'Iraq','Argentina':'Argentina','Algeria':'Algeria','Austria':'Áo','Jordan':'Jordan','Portugal':'Bồ Đào Nha','Colombia':'Colombia','Uzbekistan':'Uzbekistan','DR Congo':'DR Congo','Congo DR':'DR Congo','England':'Anh','Croatia':'Croatia','Ghana':'Ghana','Panama':'Panama'};
+const ELO={'Spain':2082,'France':2043,'England':1993,'Argentina':1979,'Brazil':1957,'Portugal':1951,'Netherlands':1884,'Belgium':1850,'Germany':1837,'Uruguay':1788,'Colombia':1769,'Mexico':1748,'United States':1746,'USA':1746,'Croatia':1740,'Morocco':1738,'Japan':1735,'Switzerland':1729,'Ecuador':1718,'Senegal':1706,'South Korea':1695,'Korea Republic':1695,'Türkiye':1694,'Turkey':1694,'Turkiye':1694,'Austria':1686,'Norway':1680,'Algeria':1668,'Sweden':1665,'Scotland':1654,'Australia':1640,'Egypt':1628,'Iran':1620,'Qatar':1612,'Saudi Arabia':1596,"Côte d'Ivoire":1568,"Cote d'Ivoire":1568,'Ivory Coast':1568,'Ghana':1582,'Cape Verde':1570,'Tunisia':1540,'Iraq':1524,'Canada':1515,'Bosnia and Herzegovina':1505,'Bosnia':1505,'Panama':1495,'Uzbekistan':1470,'Paraguay':1466,'New Zealand':1420,'Jordan':1398,'DR Congo':1380,'Congo DR':1380,'Haiti':1350,'South Africa':1325,'Curaçao':1290,'Curacao':1290,'Czechia':1650};
+const GROUPS={A:['Mexico','South Korea','South Africa','Czechia'],B:['Canada','Bosnia and Herzegovina','Qatar','Switzerland'],C:['Brazil','Morocco','Haiti','Scotland'],D:['United States','Paraguay','Australia','Turkiye'],E:['Germany','Ecuador',"Cote d'Ivoire",'Curacao'],F:['Netherlands','Japan','Sweden','Tunisia'],G:['Belgium','Iran','Egypt','New Zealand'],H:['Spain','Uruguay','Saudi Arabia','Cape Verde'],I:['France','Senegal','Norway','Iraq'],J:['Argentina','Algeria','Austria','Jordan'],K:['Portugal','Colombia','Uzbekistan','DR Congo'],L:['England','Croatia','Ghana','Panama']};
 const SCHED=[
   {g:'A',h:'Mexico',a:'South Africa',utc:'2026-06-11T20:00:00Z'},
   {g:'A',h:'South Korea',a:'Czechia',utc:'2026-06-12T03:00:00Z'},
@@ -291,50 +247,41 @@ const SCHED=[
   {g:'J',h:'Jordan',a:'Argentina',utc:'2026-06-28T03:00:00Z'},
 ];
 
-let state={standings:{},matches:[],source:'',fetching:false};
-let curGroup='A';
-let curTab='odds';
+let state={standings:{},matches:[],source:''};
+let curGroup='A',curTab='odds',fetching=false;
 
-function vn(n){return VN[n]||n;}
 function fl(n){return FLAGS[n]||'🏳';}
+function vn(n){return VN[n]||n;}
 function elo(n){return ELO[n]||1500;}
 function eloW(a,b){return 1/(1+Math.pow(10,(elo(b)-elo(a))/400));}
+function norm(n){if(!n)return'';const m={'Korea Republic':'South Korea','Türkiye':'Turkiye',"Côte d'Ivoire":"Cote d'Ivoire",'Ivory Coast':"Cote d'Ivoire",'USA':'United States','Congo DR':'DR Congo','Bosnia':'Bosnia and Herzegovina'};return(m[n]||n).toLowerCase().replace(/[^a-z]/g,'');}
 
 function initStandings(){
   const s={};
-  Object.entries(GROUPS).forEach(([g,ts])=>{
-    s[g]=ts.map(t=>({name:t,mp:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0,form:[]}));
-  });
+  Object.entries(GROUPS).forEach(([g,ts])=>{s[g]=ts.map(t=>({name:t,mp:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0,form:[]}));});
   return s;
 }
-
 function applyResult(s,m){
   const g=m.group;if(!g||!s[g])return;
-  const hn=m.homeTeam||m.h,an=m.awayTeam||m.a;
-  const ht=s[g].find(t=>t.name===hn||t.name===normName(hn));
-  const at=s[g].find(t=>t.name===an||t.name===normName(an));
+  const hn=m.h||m.homeTeam||'',an=m.a||m.awayTeam||'';
+  const ht=s[g].find(t=>norm(t.name)===norm(hn));
+  const at=s[g].find(t=>norm(t.name)===norm(an));
   if(!ht||!at)return;
-  const sh=m.scoreH!=null?parseInt(m.scoreH):0;
-  const sa=m.scoreA!=null?parseInt(m.scoreA):0;
+  const sh=parseInt(m.scoreH??0),sa=parseInt(m.scoreA??0);
   ht.mp++;at.mp++;ht.gf+=sh;ht.ga+=sa;at.gf+=sa;at.ga+=sh;
   ht.gd=ht.gf-ht.ga;at.gd=at.gf-at.ga;
   if(sh>sa){ht.w++;ht.pts+=3;ht.form.push('W');at.l++;at.form.push('L');}
   else if(sh<sa){at.w++;at.pts+=3;at.form.push('W');ht.l++;ht.form.push('L');}
   else{ht.d++;ht.pts++;ht.form.push('D');at.d++;at.pts++;at.form.push('D');}
 }
+function sortGrp(ts){return[...ts].sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||elo(b.name)-elo(a.name));}
 
-function normName(n){
-  const map={'Türkiye':'Turkiye','Côte d\'Ivoire':"Cote d'Ivoire",'Curaçao':'Curacao'};
-  return map[n]||n;
-}
-
-function sortGrp(ts){
-  return[...ts].sort((a,b)=>{
-    if(b.pts!==a.pts)return b.pts-a.pts;
-    if(b.gd!==a.gd)return b.gd-a.gd;
-    if(b.gf!==a.gf)return b.gf-a.gf;
-    return elo(b.name)-elo(a.name);
-  });
+function guessGroup(hn,an){
+  for(const[g,ts]of Object.entries(GROUPS)){
+    const ns=ts.map(t=>norm(t));
+    if(ns.includes(norm(hn))&&ns.includes(norm(an)))return g;
+  }
+  return null;
 }
 
 function calcOdds(){
@@ -344,130 +291,103 @@ function calcOdds(){
     sorted.forEach((t,i)=>{
       const p32=i<2?1:i===2?0.3:0.05;
       const e=elo(t.name);
-      const pQF=p32*eloW(t.name,'avgOpp')*0.7+p32*0.15;
-      const pSF=pQF*0.55;
-      const pF=pSF*0.5;
-      adv[t.name]={p32,pQF:Math.min(pQF*1.2,0.92),pSF:Math.min(pSF*1.1,0.78),pF:Math.min(pF,0.65),e};
+      const avg=1700;
+      const boost=1/(1+Math.pow(10,(avg-e)/400));
+      adv[t.name]={
+        pQF:Math.min(p32*boost*1.9,0.94),
+        pSF:Math.min(p32*boost*1.1,0.82),
+        pF:Math.min(p32*boost*0.65,0.68)
+      };
     });
-  });
-  const teams=Object.keys(adv);
-  const totalE=teams.reduce((s,t)=>s+adv[t].e,0)/teams.length;
-  teams.forEach(t=>{
-    const r=(elo(t)-totalE)/400;
-    const boost=1/(1+Math.pow(10,-r));
-    adv[t].pQF=Math.min(adv[t].pQF*boost*1.8,0.94);
-    adv[t].pSF=Math.min(adv[t].pSF*boost*1.6,0.82);
-    adv[t].pF=Math.min(adv[t].pF*boost*1.5,0.68);
   });
   return adv;
 }
 
+function fmtVN(d){
+  if(!(d instanceof Date)||isNaN(d))return'';
+  return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})+'<br>'+
+    d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'});
+}
+function fmtNow(){return new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'});}
+
+async function fetchData(){
+  if(fetching)return;fetching=true;
+  document.getElementById('st-txt').textContent='Đang tải...';
+  const KEY='88867e83e74a4e09a12053af3e3efa00';
+  let ok=false;
+
+  // Try football-data.org
+  const fdProxies=[
+    'https://api.football-data.org/v4/competitions/WC/matches?season=2026',
+    'https://corsproxy.io/?'+encodeURIComponent('https://api.football-data.org/v4/competitions/WC/matches?season=2026'),
+  ];
+  for(const url of fdProxies){
+    if(ok)break;
+    try{
+      const r=await fetch(url,{headers:{'X-Auth-Token':KEY},signal:AbortSignal.timeout(7000)});
+      if(r.ok){const d=await r.json();if(d.matches?.length){ok=true;processFD(d.matches);document.getElementById('st-txt').textContent='Live API • '+fmtNow();}}
+    }catch(e){}
+  }
+
+  // Try ESPN via proxies
+  const espnUrl='https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard';
+  const espnProxies=[espnUrl,'https://corsproxy.io/?'+encodeURIComponent(espnUrl),'https://api.allorigins.win/raw?url='+encodeURIComponent(espnUrl)];
+  for(const url of espnProxies){
+    if(ok)break;
+    try{
+      const r=await fetch(url,{signal:AbortSignal.timeout(8000)});
+      if(r.ok){const d=await r.json();if(d.events?.length){ok=true;processESPN(d.events);document.getElementById('st-txt').textContent='ESPN Live • '+fmtNow();}}
+    }catch(e){}
+  }
+
+  if(!ok){
+    const sim=simMatches();
+    state.standings=sim.standings;state.matches=sim.matches;
+    document.getElementById('st-txt').textContent='Mô phỏng Elo • '+fmtNow();
+  }
+  fetching=false;renderAll();
+}
+
 function simMatches(){
-  const now=new Date();
-  const standings=initStandings();
+  const now=new Date(),standings=initStandings();
   const matches=SCHED.map(s=>{
-    const kick=new Date(s.utc);
-    const diff=(now-kick)/60000;
+    const kick=new Date(s.utc),diff=(now-kick)/60000;
     let status='upcoming',sH=null,sA=null;
     if(diff>0&&diff<97)status='live';
-    else if(diff>=97){
-      status='finished';
-      const ph=eloW(s.h,s.a);
-      const r=Math.random();
-      if(r<ph*0.6){sH=Math.floor(Math.random()*3)+1;sA=Math.max(0,sH-Math.floor(Math.random()*2)-1);}
-      else if(r<ph*0.6+0.22){sH=Math.floor(Math.random()*2)+1;sA=sH;}
+    else if(diff>=97){status='finished';const ph=eloW(s.h,s.a),r=Math.random();
+      if(r<ph*.6){sH=Math.floor(Math.random()*3)+1;sA=Math.max(0,sH-Math.floor(Math.random()*2)-1);}
+      else if(r<ph*.6+.22){sH=Math.floor(Math.random()*2)+1;sA=sH;}
       else{sA=Math.floor(Math.random()*3)+1;sH=Math.max(0,sA-Math.floor(Math.random()*2)-1);}
     }
-    return{group:s.g,h:s.h,a:s.a,homeTeam:s.h,awayTeam:s.a,scoreH:sH,scoreA:sA,status,kick};
+    const proc={group:s.g,h:s.h,a:s.a,scoreH:sH,scoreA:sA,status,kick,events:[]};
+    if(status==='finished')applyResult(standings,proc);
+    return proc;
   });
-  matches.forEach(m=>{if(m.status==='finished')applyResult(standings,m);});
   return{standings,matches};
 }
 
-async function fetchData(){
-  if(state.fetching)return;
-  state.fetching=true;
-  document.getElementById('st-txt').textContent='Đang tải...';
-  const API_KEY='88867e83e74a4e09a12053af3e3efa00';
-  let fetched=false;
-
-  // Try 1: football-data.org v4
-  try{
-    console.log('[WC2026] Trying football-data.org...');
-    const r=await fetch('https://api.football-data.org/v4/competitions/WC/matches?season=2026',{
-      headers:{'X-Auth-Token':API_KEY}
-    });
-    console.log('[WC2026] Status:',r.status);
-    if(r.ok){
-      const d=await r.json();
-      console.log('[WC2026] Matches count:',d.matches?.length);
-      if(d.matches?.length){
-        let dS=null;
-        try{
-          const rS=await fetch('https://api.football-data.org/v4/competitions/WC/standings?season=2026',{headers:{'X-Auth-Token':API_KEY}});
-          if(rS.ok)dS=await rS.json();
-        }catch(e){}
-        fetched=true;
-        processApiData(d.matches,dS);
-        document.getElementById('st-txt').textContent='Live API • '+fmtNow();
-      }
-    } else {
-      const txt=await r.text();
-      console.warn('[WC2026] API error:',r.status,txt);
-    }
-  }catch(e){console.warn('[WC2026] Fetch error:',e.message);}
-
-  // Try 2: ESPN public API (no key needed)
-  if(!fetched){
-    try{
-      console.log('[WC2026] Trying ESPN...');
-      const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard',{
-        headers:{'Accept':'application/json'}
-      });
-      if(r.ok){
-        const d=await r.json();
-        const events=d.events||[];
-        console.log('[WC2026] ESPN events:',events.length);
-        if(events.length){
-          fetched=true;
-          processEspnData(events);
-          document.getElementById('st-txt').textContent='ESPN Live • '+fmtNow();
-        }
-      }
-    }catch(e){console.warn('[WC2026] ESPN err:',e.message);}
-  }
-
-  // Try 3: thesportsdb free tier
-  if(!fetched){
-    try{
-      console.log('[WC2026] Trying TheSportsDB...');
-      const today=new Date().toISOString().slice(0,10);
-      const r=await fetch(`https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${today}&s=Soccer`);
-      if(r.ok){
-        const d=await r.json();
-        const wc=( d.events||[]).filter(e=>e.strLeague?.includes('World Cup'));
-        console.log('[WC2026] TheSportsDB WC events:',wc.length);
-        if(wc.length){fetched=true;processSportsDb(wc);}
-      }
-    }catch(e){console.warn('[WC2026] SportsDB err:',e.message);}
-  }
-
-  if(!fetched){
-    console.log('[WC2026] All APIs failed, using Elo simulation');
-    const sim=simMatches();
-    state.standings=sim.standings;
-    state.matches=sim.matches;
-    state.source='sim';
-    document.getElementById('st-txt').textContent='Mô phỏng Elo • '+fmtNow();
-  }
-  state.fetching=false;
-  renderAll();
+function processFD(matches){
+  const standings=initStandings();
+  const processed=matches.map(m=>{
+    const hn=m.homeTeam?.name||'',an=m.awayTeam?.name||'';
+    const g=guessGroup(hn,an);
+    const sH=m.score?.fullTime?.home,sA=m.score?.fullTime?.away;
+    const raw=m.status||'';
+    let status='upcoming';
+    if(raw==='FINISHED')status='finished';
+    else if(raw==='IN_PLAY'||raw==='PAUSED'||raw==='HALF_TIME')status='live';
+    const proc={group:g,h:hn,a:an,scoreH:sH,scoreA:sA,status,kick:new Date(m.utcDate),minute:m.minute||null,events:[]};
+    if(status==='finished')applyResult(standings,proc);
+    return proc;
+  });
+  // merge with schedule for upcoming
+  state.standings=standings;
+  state.matches=mergeWithSched(processed);
 }
 
-function processEspnData(events){
+function processESPN(events){
   const standings=initStandings();
   const liveMap={};
-
   const espnMatches=events.map(ev=>{
     const comp=ev.competitions?.[0];
     const home=comp?.competitors?.find(c=>c.homeAway==='home');
@@ -475,145 +395,49 @@ function processEspnData(events){
     const hn=home?.team?.displayName||'';
     const an=away?.team?.displayName||'';
     const g=guessGroup(hn,an);
-    const status=ev.status?.type?.state;
-    let st='upcoming';
-    if(status==='post')st='finished';
-    else if(status==='in')st='live';
-    const sH=st!=='upcoming'?parseInt(home?.score||0):null;
-    const sA=st!=='upcoming'?parseInt(away?.score||0):null;
-    const proc={group:g,h:hn,a:an,homeTeam:hn,awayTeam:an,
-      scoreH:sH,scoreA:sA,status:st,kick:new Date(ev.date),
-      minute:ev.status?.displayClock};
-    if(st==='finished')applyResult(standings,proc);
-    const key=norm2(hn)+'_'+norm2(an);
-    liveMap[key]=proc;
-    return proc;
-  });
-
-  const merged=SCHED.map(s=>{
-    const key=norm2(s.h)+'_'+norm2(s.a);
-    const altKey=norm2(s.a)+'_'+norm2(s.h);
-    const live=liveMap[key]||liveMap[altKey];
-    if(live)return live;
-    const kick=new Date(s.utc);
-    return{group:s.g,h:s.h,a:s.a,homeTeam:s.h,awayTeam:s.a,
-      scoreH:null,scoreA:null,status:'upcoming',kick};
-  });
-
-  state.standings=standings;
-  state.matches=merged;
-  state.source='espn';
-}
-
-function norm2(n){
-  if(!n)return'';
-  const m={'South Korea':'Korea Republic','Korea Republic':'South Korea',
-    'United States':'USA','USA':'United States',
-    'Turkiye':'Turkey','Turkey':'Turkiye',
-    "Cote d'Ivoire":'Ivory Coast','Ivory Coast':"Cote d'Ivoire",
-    'Curacao':'Curaçao','Curaçao':'Curacao',
-    'DR Congo':'Congo DR','Congo DR':'DR Congo',
-  };
-  const s=m[n]||n;
-  return s.toLowerCase().replace(/[^a-z]/g,'');
-}
-
-function processSportsDb(events){
-  const standings=initStandings();
-  const matches=events.map(ev=>{
-    const hn=ev.strHomeTeam||'';const an=ev.strAwayTeam||'';
-    const g=guessGroup(hn,an);
-    const sH=ev.intHomeScore!=null?parseInt(ev.intHomeScore):null;
-    const sA=ev.intAwayScore!=null?parseInt(ev.intAwayScore):null;
-    const now=new Date();const kick=new Date(ev.strTimestamp||ev.dateEvent);
-    const diff=(now-kick)/60000;
-    let st=sH!=null&&sA!=null?'finished':diff>0&&diff<97?'live':'upcoming';
-    const proc={group:g,h:hn,a:an,homeTeam:hn,awayTeam:an,scoreH:sH,scoreA:sA,status:st,kick};
-    if(st==='finished')applyResult(standings,proc);
-    return proc;
-  });
-  state.standings=standings;state.matches=matches;state.source='sportsdb';
-}
-
-function processApiData(matches,standingsData){
-  const standings=initStandings();
-
-  if(standingsData?.standings){
-    standingsData.standings.forEach(section=>{
-      if(section.type!=='TOTAL')return;
-      const grpName=section.group;
-      const gLetter=grpName?.replace(/.*GROUP_([A-L]).*/,'$1');
-      if(!gLetter||!standings[gLetter])return;
-      section.table?.forEach(row=>{
-        const apiName=row.team?.name||'';
-        const team=standings[gLetter].find(t=>matchTeamName(t.name,apiName));
-        if(!team)return;
-        team.mp=row.playedGames||0;
-        team.w=row.won||0;
-        team.d=row.draw||0;
-        team.l=row.lost||0;
-        team.gf=row.goalsFor||0;
-        team.ga=row.goalsAgainst||0;
-        team.gd=row.goalDifference||0;
-        team.pts=row.points||0;
-      });
+    const st_raw=ev.status?.type?.state;
+    let status=st_raw==='post'?'finished':st_raw==='in'?'live':'upcoming';
+    const sH=status!=='upcoming'?parseInt(home?.score||0):null;
+    const sA=status!=='upcoming'?parseInt(away?.score||0):null;
+    // parse events
+    const evts=[];
+    const details=comp?.details||[];
+    details.forEach(d=>{
+      const typeText=(d.type?.text||'').toLowerCase();
+      let type='other';
+      if(typeText.includes('goal'))type=typeText.includes('penalty')?'penalty':'goal';
+      else if(typeText.includes('yellow red')||typeText.includes('second yellow'))type='yellowRedCard';
+      else if(typeText.includes('red card'))type='redCard';
+      else if(typeText.includes('yellow card'))type='yellowCard';
+      else if(typeText.includes('substitution'))type='substitution';
+      if(type==='other')return;
+      const a0=d.athletesInvolved?.[0],a1=d.athletesInvolved?.[1];
+      const minVal=d.clock?.value?Math.floor(d.clock.value/60):null;
+      const minDisp=d.clock?.displayValue||'';
+      evts.push({type,minute:minVal||minDisp.replace("'",''),
+        player:a0?.displayName||'',
+        playerIn:type==='substitution'?(a1?.displayName||''):'',
+        playerOut:type==='substitution'?(a0?.displayName||''):'',
+        assist:(type==='goal'&&a1)?a1.displayName:'',
+        team:d.team?.displayName||''});
     });
-  }
-
-  const processed=matches.map(m=>{
-    const hn=m.homeTeam?.name||'';
-    const an=m.awayTeam?.name||'';
-    const g=guessGroup(hn,an);
-    const sH=m.score?.fullTime?.home??m.score?.halfTime?.home??null;
-    const sA=m.score?.fullTime?.away??m.score?.halfTime?.away??null;
-    const raw=m.status||'';
-    let status='upcoming';
-    if(raw==='FINISHED'||raw==='FT')status='finished';
-    else if(raw==='IN_PLAY'||raw==='PAUSED'||raw==='HALF_TIME')status='live';
-    const proc={group:g,h:hn,a:an,homeTeam:hn,awayTeam:an,
-      scoreH:sH,scoreA:sA,status,kick:new Date(m.utcDate),
-      minute:m.minute||null};
-    if(status==='finished'&&!standingsData)applyResult(standings,proc);
+    const proc={group:g,h:hn,a:an,scoreH:sH,scoreA:sA,status,kick:new Date(ev.date),
+      minute:ev.status?.displayClock,events:evts};
+    if(status==='finished')applyResult(standings,proc);
+    liveMap[norm(hn)+'_'+norm(an)]=proc;
     return proc;
   });
-
   state.standings=standings;
-  state.matches=processed;
-  state.source='live';
+  state.matches=mergeWithSched(espnMatches,liveMap);
 }
 
-function matchTeamName(local,api){
-  if(!local||!api)return false;
-  const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
-  if(norm(local)===norm(api))return true;
-  const aliases={
-    'Turkiye':['Turkey','Türkiye'],
-    "Cote d'Ivoire":["Côte d'Ivoire",'Ivory Coast','Cote dIvoire'],
-    'Curacao':['Curaçao'],
-    'United States':['USA','United States of America'],
-    'DR Congo':['Congo DR','Democratic Republic of Congo'],
-    'Bosnia and Herzegovina':['Bosnia & Herzegovina'],
-  };
-  for(const[k,vs]of Object.entries(aliases)){
-    if((norm(local)===norm(k)||vs.some(v=>norm(v)===norm(local)))&&
-       (norm(api)===norm(k)||vs.some(v=>norm(v)===norm(api))))return true;
-  }
-  return false;
-}
-
-function guessGroup(h,a){
-  for(const[g,ts]of Object.entries(GROUPS)){
-    if(ts.some(t=>vn(t)===h||t===h||VN[t]===h)&&ts.some(t=>vn(t)===a||t===a||VN[t]===a))return g;
-  }
-  return'?';
-}
-
-function fmtNow(){return new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'});}
-function fmtVN(d){
-  if(!(d instanceof Date))d=new Date(d);
-  const dt=d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',timeZone:'Asia/Ho_Chi_Minh'});
-  const tm=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'});
-  return dt+'<br>'+tm;
+function mergeWithSched(fetched,liveMap){
+  const fetchedMap={};
+  fetched.forEach(m=>{fetchedMap[norm(m.h||'')+'_'+norm(m.a||'')]=m;});
+  return SCHED.map(s=>{
+    const key=norm(s.h)+'_'+norm(s.a);
+    return fetchedMap[key]||{group:s.g,h:s.h,a:s.a,scoreH:null,scoreA:null,status:'upcoming',kick:new Date(s.utc),events:[]};
+  });
 }
 
 function renderAll(){renderOdds();renderGroupBtns();renderStandings(curGroup);renderMatches();}
@@ -621,120 +445,143 @@ function renderAll(){renderOdds();renderGroupBtns();renderStandings(curGroup);re
 function renderOdds(){
   const odds=calcOdds();
   const sorted=Object.entries(odds).sort((a,b)=>b[1].pF-a[1].pF);
-
   function card(title,key,n,color){
     const top=sorted.slice().sort((a,b)=>b[1][key]-a[1][key]).slice(0,n);
     const mx=top[0]?top[0][1][key]:1;
     return`<div class="odds-card"><div class="oc-title">${title}</div>`+
-      top.map(([t,o],i)=>{
-        const pct=Math.round(o[key]*100);
-        const bw=mx>0?Math.round((o[key]/mx)*100):0;
-        return`<div class="odds-row">
-          <span class="o-rank">${i+1}</span>
-          <span class="o-flag">${fl(t)}</span>
-          <span class="o-name" title="${vn(t)}">${vn(t)}</span>
-          <div class="o-bar"><div class="o-bar-bg"><div class="o-bar-fill" style="width:${bw}%;background:${color}"></div></div></div>
-          <span class="o-pct" style="color:${color}">${pct}%</span>
-        </div>`;
+      top.map(([t,o],i)=>{const p=Math.round(o[key]*100);const bw=mx>0?Math.round(o[key]/mx*100):0;
+        return`<div class="odds-row"><span class="o-rank">${i+1}</span><span class="o-flag">${fl(t)}</span><span class="o-name">${vn(t)}</span><div class="o-bar"><div class="o-bar-bg"><div class="o-bar-fill" style="width:${bw}%;background:${color}"></div></div></div><span class="o-pct" style="color:${color}">${p}%</span></div>`;
       }).join('')+'</div>';
   }
-
-  const qfGroups=[['A','B','C','D'],['E','F','G','H'],['I','J','K','L']];
-  document.getElementById('qf-grid').innerHTML=qfGroups.map((gs,i)=>{
+  const grpSets=[['A','B','C','D'],['E','F','G','H'],['I','J','K','L']];
+  document.getElementById('qf-grid').innerHTML=grpSets.map((gs,i)=>{
     const label=['Bảng A–D','Bảng E–H','Bảng I–L'][i];
-    const top=sorted.filter(([t])=>GROUPS[gs.find(g=>GROUPS[g].includes(t)||GROUPS[g].some(x=>normName(x)===t))]).slice(0,8);
-    const relevant=sorted.filter(([t])=>gs.some(g=>GROUPS[g].includes(t)||GROUPS[g].some(x=>normName(x)===t))).sort((a,b)=>b[1].pQF-a[1].pQF).slice(0,5);
+    const relevant=sorted.filter(([t])=>gs.some(g=>GROUPS[g].some(x=>norm(x)===norm(t)))).sort((a,b)=>b[1].pQF-a[1].pQF).slice(0,5);
     const mx=relevant[0]?relevant[0][1].pQF:1;
     return`<div class="odds-card"><div class="oc-title">${label}</div>`+
-      relevant.map(([t,o],i)=>{
-        const pct=Math.round(o.pQF*100);
-        const bw=mx>0?Math.round((o.pQF/mx)*100):0;
-        return`<div class="odds-row">
-          <span class="o-rank">${i+1}</span><span class="o-flag">${fl(t)}</span>
-          <span class="o-name">${vn(t)}</span>
-          <div class="o-bar"><div class="o-bar-bg"><div class="o-bar-fill" style="width:${bw}%;background:#3a8fe8"></div></div></div>
-          <span class="o-pct" style="color:#3a8fe8">${pct}%</span>
-        </div>`;
+      relevant.map(([t,o],i)=>{const p=Math.round(o.pQF*100);const bw=mx>0?Math.round(o.pQF/mx*100):0;
+        return`<div class="odds-row"><span class="o-rank">${i+1}</span><span class="o-flag">${fl(t)}</span><span class="o-name">${vn(t)}</span><div class="o-bar"><div class="o-bar-bg"><div class="o-bar-fill" style="width:${bw}%;background:var(--blue)"></div></div></div><span class="o-pct" style="color:var(--blue)">${p}%</span></div>`;
       }).join('')+'</div>';
   }).join('');
-
-  document.getElementById('sf-grid').innerHTML=card('Top 6 bán kết','pSF',6,'#e67e22')+'<div></div><div></div>';
-  document.getElementById('f-grid').innerHTML=card('Top 5 chung kết','pF',5,'#e63946')+'<div></div><div></div>';
+  document.getElementById('sf-grid').innerHTML=card('Top 6 bán kết','pSF',6,'var(--orange)')+'<div></div><div></div>';
+  document.getElementById('f-grid').innerHTML=card('Top 5 chung kết','pF',5,'var(--accent)')+'<div></div><div></div>';
 }
 
 function renderGroupBtns(){
   document.getElementById('grp-btns').innerHTML=Object.keys(GROUPS).map(g=>
-    `<button class="g-btn${g===curGroup?' active':''}" onclick="selGroup('${g}',this)">Bảng ${g}</button>`
-  ).join('');
+    `<button class="g-btn${g===curGroup?' active':''}" onclick="selGroup('${g}',this)">Bảng ${g}</button>`).join('');
 }
-
-function selGroup(g,el){
-  curGroup=g;
-  document.querySelectorAll('.g-btn').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  renderStandings(g);
-}
+function selGroup(g,el){curGroup=g;document.querySelectorAll('.g-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderStandings(g);}
 
 function renderStandings(g){
   const raw=state.standings[g]||GROUPS[g].map(n=>({name:n,mp:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0,form:[]}));
   const sorted=sortGrp(raw);
-  const allDone=sorted.every(t=>t.mp>=3);
-
-  let html=`<div class="standings-card"><table class="st-table">
-    <thead><tr>
-      <th class="tl" style="width:38%">Đội</th>
-      <th title="Trận">T</th><th title="Thắng">T</th><th title="Hòa">H</th><th title="Thua">B</th>
-      <th title="Bàn thắng">BT</th><th title="Hòa bàn">HB</th><th title="Hiệu số">±</th>
-      <th title="Điểm">Đ</th><th>Form</th>
-    </tr></thead><tbody>`;
-
+  const done=sorted.every(t=>t.mp>=3);
+  let html=`<div class="standings-card"><table class="st-table"><thead><tr><th class="tl" style="width:38%">Đội</th><th>T</th><th>T</th><th>H</th><th>B</th><th>BT</th><th>HB</th><th>±</th><th>Đ</th><th>Form</th></tr></thead><tbody>`;
   sorted.forEach((t,i)=>{
-    let cls=i===0?'q1':i===1?'q2':i===2&&!allDone?'q3':'q4';
+    const cls=i===0?'q1':i===1?'q2':i===2&&!done?'q3':'q4';
     const form=(t.form||[]).slice(-5).map(r=>`<div class="fd ${r==='W'?'fw':r==='D'?'fdd':'fl'}"></div>`).join('');
-    html+=`<tr class="${cls}"><td class="tl"><div class="t-cell"><span class="t-flag">${fl(t.name)}</span><span class="t-name">${vn(t.name)}</span></div></td>
-      <td>${t.mp}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
-      <td>${t.gf}</td><td>${t.ga}</td><td>${t.gd>0?'+':''}${t.gd}</td>
-      <td><span class="pts-b">${t.pts}</span></td>
-      <td><div class="form-row">${form||'—'}</div></td></tr>`;
+    html+=`<tr class="${cls}"><td class="tl"><div class="t-cell"><span class="t-flag">${fl(t.name)}</span><span class="t-name">${vn(t.name)}</span></div></td><td>${t.mp}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd>0?'+':''}${t.gd}</td><td><span class="pts-b">${t.pts}</span></td><td><div class="form-row">${form||'—'}</div></td></tr>`;
   });
   html+='</tbody></table></div>';
-
   const gm=state.matches.filter(m=>m.group===g);
   if(gm.length){
     html+=`<div class="sec-label" style="margin-top:10px">Trận bảng ${g}</div>`;
-    gm.forEach(m=>{html+=matchRow(m);});
+    gm.forEach((m,i)=>{const idx=state.matches.indexOf(m);html+=matchRow(m,idx);});
   }
   document.getElementById('standings-area').innerHTML=html;
 }
 
 function renderMatches(){
-  const live=state.matches.filter(m=>m.status==='live');
-  const done=state.matches.filter(m=>m.status==='finished').slice(-12);
-  const up=state.matches.filter(m=>m.status==='upcoming').slice(0,12);
+  const live=state.matches.map((m,i)=>({m,i})).filter(x=>x.m.status==='live');
+  const done=state.matches.map((m,i)=>({m,i})).filter(x=>x.m.status==='finished').slice(-14);
+  const up=state.matches.map((m,i)=>({m,i})).filter(x=>x.m.status==='upcoming').slice(0,14);
   let html='';
-  if(live.length){html+=`<div class="sec-label">🔴 Đang live</div>`;live.forEach(m=>html+=matchRow(m));}
-  if(done.length){html+=`<div class="sec-label" style="margin-top:10px">✅ Kết quả gần nhất</div>`;done.forEach(m=>html+=matchRow(m));}
-  if(up.length){html+=`<div class="sec-label" style="margin-top:10px">🕐 Sắp diễn ra</div>`;up.forEach(m=>html+=matchRow(m));}
-  if(!html)html='<div class="empty">Chưa có dữ liệu trận đấu</div>';
+  if(live.length){html+=`<div class="sec-label">🔴 Đang live</div>`;live.forEach(({m,i})=>html+=matchRow(m,i));}
+  if(done.length){html+=`<div class="sec-label" style="margin-top:10px">✅ Kết quả gần nhất</div>`;done.forEach(({m,i})=>html+=matchRow(m,i));}
+  if(up.length){html+=`<div class="sec-label" style="margin-top:10px">🕐 Sắp diễn ra</div>`;up.forEach(({m,i})=>html+=matchRow(m,i));}
+  if(!html)html='<div class="empty">Chưa có dữ liệu</div>';
   document.getElementById('matches-area').innerHTML=html;
 }
 
-function matchRow(m){
+function matchRow(m,idx){
+  const hn=m.h||'',an=m.a||'';
   const score=m.status==='upcoming'?'vs':`${m.scoreH??0} – ${m.scoreA??0}`;
-  const minLabel=m.status==='live'&&m.minute?` ${m.minute}'`:'';
+  const minTxt=m.status==='live'&&m.minute?' '+m.minute:'';
+  const stTxt=m.status==='live'?`🔴${minTxt}`:m.status==='finished'?'FT':'';
   const stCls=m.status==='live'?'live':'ft';
-  const stTxt=m.status==='live'?`🔴 LIVE${minLabel}`:m.status==='finished'?'FT':'';
-  const timeHtml=m.kick instanceof Date?fmtVN(m.kick):m.utc||'';
-  return`<div class="match-item ${m.status==='live'?'live':''}">
-    <span class="m-grp">Bảng ${m.group}</span>
+  const clickable=m.status!=='upcoming';
+  return`<div class="match-item${m.status==='live'?' live':''}${clickable?' clickable':''}" ${clickable?`onclick="openModal(${idx})"`:''}>
+    <span class="m-grp">Bảng ${m.group||'?'}</span>
     <div class="m-teams">
-      <div class="m-team">${fl(m.h||m.homeTeam)} ${vn(m.h||m.homeTeam)}</div>
+      <div class="m-team">${fl(hn)} ${vn(hn)}</div>
       <div class="m-score">${score}</div>
-      <div class="m-team">${vn(m.a||m.awayTeam)} ${fl(m.a||m.awayTeam)}</div>
+      <div class="m-team">${vn(an)} ${fl(an)}</div>
     </div>
     <span class="m-st ${stCls}">${stTxt}</span>
-    <div class="m-time">${timeHtml}</div>
+    <div class="m-time">${fmtVN(m.kick)}</div>
   </div>`;
+}
+
+function openModal(idx){
+  const m=state.matches[idx];if(!m)return;
+  const hn=m.h||'',an=m.a||'';
+  document.getElementById('modal-title').textContent=`Bảng ${m.group||'?'} · ${vn(hn)} vs ${vn(an)}`;
+  const badge=m.status==='live'
+    ?`<span class="modal-badge-live">🔴 LIVE${m.minute?' '+m.minute+"'":''}  </span>`
+    :`<span class="modal-badge-ft">FT</span>`;
+  document.getElementById('modal-score').innerHTML=`
+    <div class="modal-team"><span class="modal-flag">${fl(hn)}</span><span class="modal-team-name">${vn(hn)}</span></div>
+    <div class="modal-center">
+      <div class="modal-nums"><span class="modal-num">${m.scoreH??0}</span><span class="modal-sep">:</span><span class="modal-num">${m.scoreA??0}</span></div>
+      ${badge}
+    </div>
+    <div class="modal-team"><span class="modal-flag">${fl(an)}</span><span class="modal-team-name">${vn(an)}</span></div>`;
+
+  const evts=m.events||[];
+  if(!evts.length){
+    document.getElementById('modal-events').innerHTML='<div class="no-events">Chưa có dữ liệu sự kiện chi tiết</div>';
+  }else{
+    const goals=evts.filter(e=>e.type==='goal'||e.type==='penalty');
+    const yellows=evts.filter(e=>e.type==='yellowCard');
+    const reds=evts.filter(e=>e.type==='redCard'||e.type==='yellowRedCard');
+    const subs=evts.filter(e=>e.type==='substitution');
+    let html='';
+    if(goals.length){
+      html+=`<div class="evt-title">⚽ Bàn thắng</div>`;
+      goals.forEach(e=>{
+        const side=e.team?vn(e.team):(norm(e.team)===norm(hn)?vn(hn):vn(an));
+        html+=`<div class="evt-row"><span class="evt-min">${e.minute||'?'}'</span><span class="evt-icon">${e.type==='penalty'?'🥅':'⚽'}</span><div class="evt-detail"><div class="evt-player">${e.player||'?'}</div>${e.assist?`<div class="evt-sub">Kiến tạo: ${e.assist}</div>`:''}</div><span class="evt-side">${side}</span></div>`;
+      });
+    }
+    if(yellows.length){
+      html+=`<div class="evt-title">🟨 Thẻ vàng</div>`;
+      yellows.forEach(e=>{
+        const side=e.team?vn(e.team):'';
+        html+=`<div class="evt-row"><span class="evt-min">${e.minute||'?'}'</span><span class="evt-icon">🟨</span><div class="evt-detail"><div class="evt-player">${e.player||'?'}</div></div><span class="evt-side">${side}</span></div>`;
+      });
+    }
+    if(reds.length){
+      html+=`<div class="evt-title">🟥 Thẻ đỏ</div>`;
+      reds.forEach(e=>{
+        html+=`<div class="evt-row"><span class="evt-min">${e.minute||'?'}'</span><span class="evt-icon">${e.type==='yellowRedCard'?'🟨🟥':'🟥'}</span><div class="evt-detail"><div class="evt-player">${e.player||'?'}</div></div></div>`;
+      });
+    }
+    if(subs.length){
+      html+=`<div class="evt-title">🔄 Thay người</div>`;
+      subs.forEach(e=>{
+        html+=`<div class="evt-row"><span class="evt-min">${e.minute||'?'}'</span><span class="evt-icon">🔄</span><div class="evt-detail"><div class="evt-player">▲ ${e.playerIn||'?'}</div><div class="evt-sub">▼ ${e.playerOut||'?'}</div></div></div>`;
+      });
+    }
+    document.getElementById('modal-events').innerHTML=html;
+  }
+  document.getElementById('modal').style.display='flex';
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal').style.display='none';
+  document.body.style.overflow='';
 }
 
 function switchTab(tab,el){
@@ -746,10 +593,7 @@ function switchTab(tab,el){
 }
 
 fetchData();
-setInterval(()=>{
-  const hasLive=state.matches.some(m=>m.status==='live');
-  fetchData();
-}, hasLive ? 30000 : 90000);
+setInterval(()=>{fetchData();},state.matches?.some(m=>m.status==='live')?30000:90000);
 </script>
 </body>
 </html>
